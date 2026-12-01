@@ -1,41 +1,41 @@
 # Statblock Forge
 
-Конструктор существ D&D 5e для Obsidian. Работает через форму с автоподсчётом, по образцу [tetra-cube statblock generator](https://tetra-cube.com/dnd/dnd-statblock.html).
+A form-based D&D 5e creature builder for Obsidian with auto-calculation, modeled on the [tetra-cube statblock generator](https://tetra-cube.com/dnd/dnd-statblock.html).
 
-Существо сохраняется как обычная заметка с фронтматтером в формате **Fantasy Statblocks**. Поэтому оно само попадает в бестиарий, а оттуда в **Initiative Tracker**.
+Each creature is saved as a regular note with **Fantasy Statblocks** frontmatter, so it shows up in the bestiary automatically, and from there in **Initiative Tracker**.
 
 ```
-Форма → заметка .md (statblock: true + поля 5e) → бестиарий Fantasy Statblocks → Initiative Tracker
+Form → .md note (statblock: true + 5e fields) → Fantasy Statblocks bestiary → Initiative Tracker
 ```
 
-## Требования
+## Requirements
 
-- [Fantasy Statblocks](https://github.com/obsidian-ttrpg-community/fantasy-statblocks) v4+. В его настройках включите **Automatically Parse Frontmatter for Creatures**. Если заданы папки бестиария, добавьте в них папку существ из настроек Statblock Forge.
-- [Initiative Tracker](https://github.com/obsidian-ttrpg-community/initiative-tracker) — по желанию.
+- [Fantasy Statblocks](https://github.com/obsidian-ttrpg-community/fantasy-statblocks) v4+. In its settings, enable **Automatically Parse Frontmatter for Creatures**. If you use bestiary folders, add the Statblock Forge creature folder to them.
+- [Initiative Tracker](https://github.com/obsidian-ttrpg-community/initiative-tracker) (optional).
 
-## Использование
+## Usage
 
-- Значок черепа на боковой панели или команда **Statblock Forge: Новое существо**.
-- Чтобы изменить существо, откройте его заметку и выполните команду **Редактировать существо в текущей заметке** или выберите пункт в контекстном меню файла.
-- Исходные данные формы хранятся в ключе `forge` фронтматтера. Тело заметки и любые свои ключи (`image`, `layout`, …) плагин не трогает.
+- Ribbon icon or the command **Statblock Forge: New creature**.
+- To edit a creature, open its note and run **Edit creature in current note**, or use the file context menu.
+- The form's source data is stored under the `forge` frontmatter key. The note body and your own keys (`image`, `layout`, …) are left untouched.
 
-### Автоподсчёт (каждое значение можно задать вручную)
+### Auto-calculation (every value can be overridden)
 
-Модификаторы, бонус мастерства и опыт по ПО, HP из костей хитов (кость зависит от размера), КД из типа доспеха (+щит), спасброски и навыки (владение или компетентность), пассивное Восприятие, модификатор инициативы (`modifier` для Initiative Tracker).
+Ability modifiers, proficiency bonus and XP from CR, HP from hit dice (die size by creature size), AC from armor type (+shield), saving throws and skills (proficiency / expertise), passive Perception, initiative modifier (`modifier`, used by Initiative Tracker).
 
-### Коды в тексте способностей
+### Text codes in abilities
 
-| Код | Результат |
+| Code | Result |
 |---|---|
-| `[MON]` / `[MONS]` | короткое имя / множественное число |
-| `[STR]` | модификатор, `+3` |
-| `[STR ATK]` | бонус атаки (мод + БМ) |
-| `[STR SAVE]` | СЛ (8 + мод + БМ) |
+| `[MON]` / `[MONS]` | short name / plural |
+| `[STR]` | modifier, `+3` |
+| `[STR ATK]` | attack bonus (mod + PB) |
+| `[STR SAVE]` | save DC (8 + mod + PB) |
 | `[STR 2D6]` | `10 (2d6 + 3)` |
 | `[2D6]` | `7 (2d6)` |
-| `[DEX ATK + 1]` | любой код с поправкой |
+| `[DEX ATK + 1]` | any code with an adjustment |
 
-## Сборка
+## Building
 
 ```
 npm install
@@ -43,4 +43,4 @@ npm test
 npm run build
 ```
 
-GitHub Actions собирает плагин при каждом push. Файлы `main.js`, `manifest.json` и `styles.css` лежат в артефакте `statblock-forge` на странице запуска. При push тега создаётся релиз, и тогда плагин можно ставить через BRAT.
+GitHub Actions builds the plugin on every push. `main.js`, `manifest.json` and `styles.css` are in the `statblock-forge` artifact on the run page. Pushing a tag creates a release, which lets you install the plugin with BRAT.

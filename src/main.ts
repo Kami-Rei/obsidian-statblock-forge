@@ -19,17 +19,17 @@ export default class StatblockForgePlugin extends Plugin {
 	async onload() {
 		await this.loadSettings();
 
-		this.addRibbonIcon("skull", "Statblock Forge: новое существо", () => this.openNew());
+		this.addRibbonIcon("scroll-text", "Statblock Forge: new creature", () => this.openNew());
 
 		this.addCommand({
 			id: "new-creature",
-			name: "Новое существо",
+			name: "New creature",
 			callback: () => this.openNew()
 		});
 
 		this.addCommand({
 			id: "edit-creature",
-			name: "Редактировать существо в текущей заметке",
+			name: "Edit creature in current note",
 			checkCallback: (checking) => {
 				const file = this.app.workspace.getActiveFile();
 				if (!isForgeNote(this.app, file)) return false;
@@ -42,7 +42,7 @@ export default class StatblockForgePlugin extends Plugin {
 			this.app.workspace.on("file-menu", (menu, file) => {
 				if (!(file instanceof TFile) || !isForgeNote(this.app, file)) return;
 				menu.addItem((item) =>
-					item.setTitle("Редактировать в Statblock Forge").setIcon("skull").onClick(() => this.openEdit(file))
+					item.setTitle("Edit in Statblock Forge").setIcon("scroll-text").onClick(() => this.openEdit(file))
 				);
 			})
 		);
@@ -51,14 +51,14 @@ export default class StatblockForgePlugin extends Plugin {
 	}
 
 	openNew() {
-		if (!fsApi()) new Notice("Fantasy Statblocks не найден: существо сохранится, но не попадёт в бестиарий.");
+		if (!fsApi()) new Notice("Fantasy Statblocks not found: the creature will be saved but won't appear in the bestiary.");
 		new ForgeModal(this.app, this).open();
 	}
 
 	openEdit(file: TFile) {
 		const data = readForgeData(this.app, file);
 		if (!data) {
-			new Notice("В этой заметке нет данных Statblock Forge");
+			new Notice("This note has no Statblock Forge data");
 			return;
 		}
 		new ForgeModal(this.app, this, data, file).open();
@@ -83,8 +83,8 @@ class ForgeSettingTab extends PluginSettingTab {
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName("Папка для существ")
-			.setDesc("Сюда сохраняются новые заметки. Добавьте её в папки бестиария Fantasy Statblocks, если они заданы.")
+			.setName("Creature folder")
+			.setDesc("New creature notes are saved here. If Fantasy Statblocks has bestiary folders set, add this folder to them.")
 			.addText((t) =>
 				t.setPlaceholder("Bestiary").setValue(this.plugin.settings.folder).onChange(async (v) => {
 					this.plugin.settings.folder = v.trim().replace(/\/+$/, "");
@@ -93,7 +93,7 @@ class ForgeSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName("Открывать заметку после создания")
+			.setName("Open note after creating")
 			.addToggle((t) =>
 				t.setValue(this.plugin.settings.openAfterCreate).onChange(async (v) => {
 					this.plugin.settings.openAfterCreate = v;
@@ -103,8 +103,8 @@ class ForgeSettingTab extends PluginSettingTab {
 
 		const info = containerEl.createDiv({ cls: "setting-item-description" });
 		info.setText(
-			"Чтобы существа попадали в бестиарий и Initiative Tracker, в настройках Fantasy Statblocks включите " +
-			"«Automatically Parse Frontmatter for Creatures»."
+			"For creatures to appear in the bestiary and Initiative Tracker, enable " +
+			"\"Automatically Parse Frontmatter for Creatures\" in Fantasy Statblocks settings."
 		);
 	}
 }
