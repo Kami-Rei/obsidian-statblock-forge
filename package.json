@@ -1,0 +1,22 @@
+{
+	"name": "obsidian-statblock-forge",
+	"version": "0.1.0",
+	"description": "D&D 5e creature builder for Obsidian (Fantasy Statblocks + Initiative Tracker)",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node --experimental-strip-types --test tests/*.test.ts"
+	},
+	"keywords": ["obsidian", "dnd", "5e", "statblock"],
+	"author": "Kami-Rei",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.11.0",
+		"builtin-modules": "^3.3.0",
+		"esbuild": "^0.20.0",
+		"obsidian": "latest",
+		"tslib": "^2.6.2",
+		"typescript": "^5.4.0"
+	}
+}

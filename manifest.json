@@ -1,0 +1,10 @@
+{
+	"id": "statblock-forge",
+	"name": "Statblock Forge",
+	"version": "0.1.0",
+	"minAppVersion": "1.4.0",
+	"description": "Form-based D&D 5e creature builder with auto-calculation. Saves creatures as Fantasy Statblocks notes, so they show up in the bestiary and Initiative Tracker.",
+	"author": "Kami-Rei",
+	"authorUrl": "https://github.com/Kami-Rei",
+	"isDesktopOnly": false
+}
